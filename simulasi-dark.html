@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Simulasi PCD CT Scan</title>
+
+    <link rel="stylesheet" href="assets/sidebar.css">
+    <link rel="stylesheet" href="assets/simulasi-dark.css">
+</head>
+<body>
+
+<button class="hamburger" onclick="toggleSidebar()">☰</button>
+
+<div id="sidebar" class="sidebar">
+  <a href="index.html">Beranda</a>
+  <a href="simulasi-dark.html">Simulasi CT</a>
+  <a href="pcd-simulasi.html">Simulasi PCD</a>
+  <a href="teori.html">Teori</a>
+</div>
+
+<div class="dashboard">
+
+    <!-- ================= TOP ================= -->
+    <div class="top-grid">
+
+        <!-- SETTINGS -->
+        <div class="card settings">
+            <h3>PENGATURAN SIMULASI</h3>
+
+            <label>Energi Pusat (keV)</label>
+            <div class="slider-row">
+                <input type="range"
+                       id="photonEnergy"
+                       min="10"
+                       max="150"
+                       value="50"
+                       oninput="updateEnergy(this.value)">
+                <span id="energyDisplay">50</span>
+            </div>
+
+            <label>Jumlah Foton</label>
+            <div class="slider-row">
+                <input type="range"
+                       id="jumlahFoton"
+                       min="10"
+                       max="200"
+                       value="100"
+                       oninput="updateJumlah(this.value)">
+                <span id="jumlahDisplay">100</span>
+            </div>
+        </div>
+
+        <!-- RESULT -->
+        <div class="card result-box">
+            <h3>HASIL SIMULASI</h3>
+
+            <div class="stats">
+                <div><small>Total</small><strong id="totalInfo">0</strong></div>
+                <div><small>Terdeteksi</small><strong id="terdeteksiInfo">0</strong></div>
+                <div><small>Tidak Terdeteksi</small><strong id="tidakTerdeteksiInfo">0</strong></div>
+                <div><small>Charge</small><strong id="chargeInfo">0</strong></div>
+                <div><small>Pile-Up</small><strong id="pileupInfo">0</strong></div>
+            </div>
+        </div>
+
+        <!-- ACTION -->
+        <div class="card action-box">
+            <button class="btn-primary" onclick="mulaiSimulasi()">
+                ▶ Mulai Simulasi
+            </button>
+        </div>
+
+    </div>
+
+    <!-- ================= MAIN ================= -->
+    <div class="main-grid">
+
+        <!-- LEFT SCANNER -->
+<div class="card scanner-panel">
+    <h3>SIMULASI CT SCAN</h3>
+
+    <div class="scanner-wrapper">
+        <canvas id="scanCanvas"></canvas>
+
+        <div class="scanner-status-box">
+            <small>Status</small>
+            <span id="scanStatus">Idle</span>
+        </div>
+    </div>
+</div>
+
+        <!-- RIGHT -->
+        <div class="right-column">
+
+            <div class="card">
+                <h3>SPEKTRUM ENERGI FOTON</h3>
+                <canvas id="energyChart"></canvas>
+            </div>
+
+            <div class="card log-box">
+                <h3>LOG SPEKTRUM</h3>
+                <div id="spektrumList">
+                    <ul>
+                        <li>Belum ada simulasi dijalankan.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>REKONSTRUKSI CT</h3>
+                <canvas id="ctCanvas" width="300" height="300"></canvas>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- hidden image -->
+<img id="ctSource" src="assets/ct.png" style="display:none;">
+
+<!-- ================= SCRIPTS ================= -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="assets/scanner-overlay.js"></script>
+<script src="assets/simulasi-dashboard.js"></script>
+
+<script>
+function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Analisis Energi PCD</title>
+
+    <link rel="stylesheet" href="assets/analisis.css">
+    <link rel="stylesheet" href="assets/sidebar.css">
+</head>
+<body>
+
+<div class="interpretasi-container">
+
+    <button onclick="history.back()" class="btn-back">
+        ← Kembali ke Simulasi
+    </button>
+
+    <h1>Analisis Energi Photon Counting Detector</h1>
+
+    <div id="hasilAnalisis"></div>
+
+    <p class="note">
+        Catatan: analisis ini merupakan simulasi edukatif untuk menunjukkan
+        pengaruh energi foton pada performa Photon Counting Detector.
+    </p>
+
+</div>
+
+<script>
+
+// =========================
+// ANALISIS ENERGI
+// =========================
+
+function analisisEnergiPCD(energi){
+
+    if(energi < 30){
+        return {
+            kategori: "Energi Rendah",
+            jaringan: "Jaringan Lunak",
+            penetrasi: "Rendah",
+            kontras: "Sangat Tinggi",
+            noise: "Tinggi",
+            efisiensi: "Baik",
+            warna: "#00ff99",
+            deskripsi:
+            "Energi rendah memberikan kontras tinggi pada jaringan lunak namun noise lebih besar."
+        };
+    }
+
+    if(energi < 60){
+        return {
+            kategori: "Energi Menengah",
+            jaringan: "Organ Padat",
+            penetrasi: "Sedang",
+            kontras: "Baik",
+            noise: "Sedang",
+            efisiensi: "Sangat Baik",
+            warna: "#ffd700",
+            deskripsi:
+            "Energi menengah menghasilkan keseimbangan antara kontras dan penetrasi."
+        };
+    }
+
+    if(energi < 90){
+        return {
+            kategori: "Energi Tinggi",
+            jaringan: "Tulang",
+            penetrasi: "Tinggi",
+            kontras: "Sedang",
+            noise: "Rendah",
+            efisiensi: "Baik",
+            warna: "#ff8844",
+            deskripsi:
+            "Energi tinggi lebih efektif untuk visualisasi tulang dengan noise lebih rendah."
+        };
+    }
+
+    return {
+        kategori: "Energi Sangat Tinggi",
+        jaringan: "Logam / Material Padat",
+        penetrasi: "Sangat Tinggi",
+        kontras: "Rendah",
+        noise: "Rendah",
+        efisiensi: "Menurun",
+        warna: "#ff4444",
+        deskripsi:
+        "Energi sangat tinggi mampu menembus material padat namun dapat menurunkan kontras citra."
+    };
+}
+
+// =========================
+// AMBIL PARAMETER URL
+// contoh:
+// analisis.html?energi=50
+// =========================
+
+const params = new URLSearchParams(window.location.search);
+
+const energi = parseFloat(
+    params.get("energi")
+);
+
+const hasilDiv = document.getElementById("hasilAnalisis");
+
+if(!isNaN(energi)){
+
+    const data = analisisEnergiPCD(energi);
+
+    hasilDiv.innerHTML = `
+        <div class="summary-box"
+             style="border-left-color:${data.warna}">
+             
+            <p><strong>Energi:</strong> ${energi} keV</p>
+            <p><strong>Kategori:</strong> ${data.kategori}</p>
+            <p><strong>Target Dominan:</strong> ${data.jaringan}</p>
+            <p>${data.deskripsi}</p>
+        </div>
+
+        <table>
+            <tr>
+                <th>Parameter</th>
+                <th>Nilai</th>
+            </tr>
+
+            <tr>
+                <td>Penetrasi</td>
+                <td>${data.penetrasi}</td>
+            </tr>
+
+            <tr>
+                <td>Kontras Citra</td>
+                <td>${data.kontras}</td>
+            </tr>
+
+            <tr>
+                <td>Noise</td>
+                <td>${data.noise}</td>
+            </tr>
+
+            <tr>
+                <td>Efisiensi Detector</td>
+                <td>${data.efisiensi}</td>
+            </tr>
+        </table>
+    `;
+
+}else{
+
+    hasilDiv.innerHTML = `
+        <div class="no-data">
+            Belum ada energi dipilih.
+            Jalankan simulasi terlebih dahulu.
+        </div>
+    `;
+}
+
+</script>
+
+</body>
+</html>

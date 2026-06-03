@@ -1,0 +1,89 @@
+body{
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #08121f, #0d1b2a);
+    color: #ffffff;
+    margin: 0;
+    padding: 0;
+}
+
+.teori-container{
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 30px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 10px 35px rgba(0,0,0,0.35);
+}
+
+.teori-container h1{
+    margin-bottom: 24px;
+    font-size: 28px;
+    color: #55d6ff;
+    font-weight: 700;
+}
+
+section{
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+section h2{
+    color: #7fe8ff;
+    margin-bottom: 12px;
+    font-size: 20px;
+}
+
+section p{
+    color: rgba(255,255,255,0.88);
+    line-height: 1.7;
+}
+
+table{
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 18px;
+    overflow: hidden;
+    border-radius: 14px;
+}
+
+table th,
+table td{
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+table th{
+    background: rgba(0,180,255,0.16);
+    color: #7fe8ff;
+    font-weight: 600;
+}
+
+table td{
+    color: rgba(255,255,255,0.9);
+}
+
+table tr:hover{
+    background: rgba(255,255,255,0.03);
+}
+
+ul{
+    padding-left: 22px;
+}
+
+ul li{
+    margin-bottom: 10px;
+    color: rgba(255,255,255,0.9);
+}
+
+.note{
+    background: rgba(0,180,255,0.08);
+    padding: 18px;
+    border-left: 4px solid #00d4ff;
+    border-radius: 12px;
+    color: rgba(255,255,255,0.9);
+    margin-top: 20px;
+}

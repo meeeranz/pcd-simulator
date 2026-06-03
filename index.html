@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Beranda | Photon Counting CT</title>
+  <link rel="stylesheet" href="assets/index.css">
+  <link rel="stylesheet" href="assets/sidebar.css">
+</head>
+<body>
+
+<button class="hamburger" onclick="toggleSidebar()">☰</button>
+
+<div id="sidebar" class="sidebar">
+  <a href="index.html">Beranda</a>
+  <a href="simulasi-dark.html">Simulasi CT</a>
+  <a href="pcd-simulasi.html">Simulasi PCD</a>
+  <a href="teori.html">Teori</a>
+</div>
+
+  <div class="content profile-modern">
+    <div class="intro animated">
+      <h1>Hey! Selamat datang di</h1>
+      <h2>Simulasi Photon Counting CT Scan</h2>
+      <p class="subtitle">Belajar deteksi foton lewat simulasi interaktif, visual, dan seru!</p>
+    </div>
+
+    <div class="profile-card animated">
+      <div class="info">
+        <h3>Miranti Zahra Fauziyah</h3>
+        <p>NIM: 1084221018</p>
+        <p>Teknik Elektromedik — 2026</p>
+        <p class="note">Tugas akhir ini dibuat untuk membagikan ilmu dengan cara yang menyenangkan</p>
+      </div>
+    </div>
+  </div>
+
+<script>
+function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("active");
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.animated').forEach(el => {
+        el.classList.add('fade-in-up');
+    });
+});
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,49 @@
+.hamburger {
+  font-size: 30px;
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 999;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+
+  color: #b0b0b0;
+}
+
+.hamburger:hover{
+  color:#ffffff;
+  transform:scale(1.05);
+  transition:0.2s;
+}
+
+.sidebar {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  background-color: #222;
+  overflow-x: hidden;
+  transition: 0.3s;
+  padding-top: 60px;
+}
+
+.sidebar.active {
+  width: 250px;
+}
+
+.sidebar a {
+  padding: 10px 20px;
+  text-decoration: none;
+  font-size: 18px;
+  color: white;
+  display: block;
+  transition: 0.2s;
+}
+
+.sidebar a:hover {
+  background-color: #575757;
+}
+

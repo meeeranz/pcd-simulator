@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Teori Detektor Photon Counting</title>
+  <link rel="stylesheet" href="assets/teori.css">
+  <link rel="stylesheet" href="assets/sidebar.css">
+</head>
+<body>
+
+  <button class="hamburger" onclick="toggleSidebar()">☰</button>
+
+  <div id="sidebar" class="sidebar">
+    <a href="index.html">Beranda</a>
+    <a href="simulasi-dark.html">Simulasi CT</a>
+    <a href="pcd-simulasi.html">Simulasi PCD</a>
+    <a href="teori.html">Teori</a>
+  </div>
+
+  <div class="teori-container">
+    <h1>📘 Teori Dasar: Photon Counting Detector (PCD) CT Scan</h1>
+
+    <section>
+      <h2>📌 Apa itu Photon Counting CT?</h2>
+      <p>
+        Photon Counting Computed Tomography (PCCT) adalah generasi terbaru dari teknologi CT Scan yang menggunakan <strong>detektor pencacah foton</strong> untuk menghitung setiap foton sinar-X secara individual dan mengukur energi masing-masing foton.
+        Teknologi ini menggantikan detektor integratif konvensional yang hanya mengukur total energi dalam waktu tertentu.
+      </p>
+    </section>
+
+    <section>
+      <h2>🔍 Perbandingan dengan Detektor Konvensional</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Fitur</th>
+            <th>Detektor Konvensional</th>
+            <th>Photon Counting Detector</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Prinsip Deteksi</td>
+            <td>Mengintegrasi sinyal total</td>
+            <td>Menghitung dan menganalisis tiap foton</td>
+          </tr>
+          <tr>
+            <td>Resolusi Energi</td>
+            <td>Rendah</td>
+            <td>Tinggi (bisa pisahkan spektrum energi)</td>
+          </tr>
+          <tr>
+            <td>Noise</td>
+            <td>Lebih tinggi</td>
+            <td>Lebih rendah (lebih selektif)</td>
+          </tr>
+          <tr>
+            <td>Kemampuan Dual Energy</td>
+            <td>Terbatas</td>
+            <td>Mendukung Multi-Energy Imaging</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>⚙️ Threshold Energi</h2>
+      <p>
+        Pada sistem PCD, hanya foton dengan energi di atas ambang tertentu (<strong>threshold</strong>) yang akan dihitung sebagai sinyal valid.
+        Misalnya, jika threshold ditetapkan pada <strong>25 keV</strong>, maka foton dengan energi di bawah nilai ini tidak akan dideteksi.
+        Threshold ini membantu menyaring foton rendah energi yang berkontribusi terhadap noise.
+      </p>
+    </section>
+
+    <section>
+      <h2>💥 Charge Sharing</h2>
+      <p>
+        Charge sharing adalah fenomena saat sinyal dari satu foton dibagi ke beberapa piksel akibat pembangkitan pasangan elektron-hole tersebar di area besar.
+        Akibatnya, sinyal masing-masing piksel bisa di bawah threshold sehingga foton tidak terdeteksi meskipun energinya cukup.
+      </p>
+    </section>
+
+    <section>
+      <h2>🚫 Pulse Pile-Up</h2>
+      <p>
+        Pulse pile-up terjadi saat dua atau lebih foton datang secara hampir bersamaan, menyebabkan sinyal mereka saling bertumpuk.
+        Sistem bisa gagal membedakan mereka sebagai foton terpisah, menghasilkan kesalahan deteksi atau bahkan kehilangan sinyal.
+        Ini sering terjadi pada laju kedatangan foton tinggi.
+      </p>
+    </section>
+
+    <section>
+      <h2>🎯 Manfaat Photon Counting CT</h2>
+      <ul>
+        <li>✔️ Peningkatan kontras gambar</li>
+        <li>✔️ Reduksi dosis radiasi</li>
+        <li>✔️ Kemampuan pemetaan spektral jaringan</li>
+        <li>✔️ Deteksi lebih tajam dan akurat</li>
+      </ul>
+    </section>
+
+    <p class="note">
+      💡 Halaman ini bertujuan memberikan pemahaman dasar untuk membantu interpretasi simulasi pada halaman lainnya.
+    </p>
+  </div>
+
+<script>
+function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>

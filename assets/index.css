@@ -1,0 +1,140 @@
+/* =========================
+   GLOBAL
+========================= */
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#07111d,#0b1f33,#081725);
+    margin:0;
+    padding:0;
+    min-height:100vh;
+    color:#eaf6ff;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow-x:hidden;
+}
+
+/* =========================
+   CONTENT
+========================= */
+.content{
+    width:100%;
+    max-width:900px;
+    padding:40px 25px;
+    text-align:center;
+}
+
+/* =========================
+   INTRO
+========================= */
+.intro{
+    margin-bottom:35px;
+}
+
+.intro h1{
+    font-size:1.4rem;
+    color:#8fcfff;
+    margin-bottom:8px;
+    letter-spacing:1px;
+}
+
+.intro h2{
+    font-size:2.6rem;
+    color:#39d0ff;
+    margin:0;
+
+    text-shadow:
+        0 0 15px rgba(57,208,255,.3);
+}
+
+.subtitle{
+    margin-top:15px;
+    color:#a7bfd1;
+    line-height:1.7;
+}
+
+/* =========================
+   PROFILE CARD
+========================= */
+.profile-card{
+    margin:0 auto;
+    max-width:650px;
+
+    background:rgba(10,24,38,.85);
+
+    border:1px solid rgba(80,180,255,.25);
+
+    border-radius:20px;
+
+    padding:35px;
+
+    backdrop-filter:blur(12px);
+
+    box-shadow:
+        0 0 25px rgba(0,180,255,.08),
+        inset 0 0 15px rgba(255,255,255,.02);
+}
+
+.info h3{
+    margin-top:0;
+    margin-bottom:18px;
+
+    color:#39d0ff;
+
+    font-size:1.7rem;
+}
+
+.info p{
+    margin:10px 0;
+    color:#d6ecff;
+    line-height:1.7;
+}
+
+.note{
+    margin-top:20px;
+
+    color:#9bb6c9;
+
+    font-style:italic;
+}
+
+/* =========================
+   ANIMATION
+========================= */
+.animated{
+    opacity:0;
+    transform:translateY(20px);
+
+    transition:
+        opacity .6s ease,
+        transform .6s ease;
+}
+
+.fade-in-up{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* =========================
+   MOBILE
+========================= */
+@media(max-width:768px){
+
+    .content{
+        padding:30px 20px;
+    }
+
+    .intro h2{
+        font-size:2rem;
+    }
+
+    .profile-card{
+        padding:25px;
+    }
+
+    .info h3{
+        font-size:1.4rem;
+    }
+}

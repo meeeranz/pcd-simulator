@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Simulasi Photon Counting Detector</title>
+
+    <link rel="stylesheet" href="assets/sidebar.css">
+    <link rel="stylesheet" href="assets/simulasi-dark.css">
+</head>
+<body>
+
+<button class="hamburger" onclick="toggleSidebar()">☰</button>
+
+<div id="sidebar" class="sidebar">
+  <a href="index.html">Beranda</a>
+  <a href="simulasi-dark.html">Simulasi CT</a>
+  <a href="pcd-simulasi.html">Simulasi PCD</a>
+  <a href="teori.html">Teori</a>
+</div>
+
+<div class="dashboard">
+
+    <!-- TOP -->
+    <div class="top-grid">
+
+        <!-- SETTINGS -->
+        <div class="card settings">
+            <h3>PENGATURAN PCD</h3>
+
+            <label>Energi Foton (keV)</label>
+            <div class="slider-row">
+                <input type="range"
+                       id="photonEnergy"
+                       min="20"
+                       max="120"
+                       value="60"
+                       oninput="updateEnergy(this.value)">
+                <span id="energyDisplay">60</span>
+            </div>
+
+            <label>Jumlah Foton</label>
+            <div class="slider-row">
+                <input type="range"
+                       id="jumlahFoton"
+                       min="10"
+                       max="200"
+                       value="100"
+                       oninput="updateJumlah(this.value)">
+                <span id="jumlahDisplay">100</span>
+            </div>
+        </div>
+
+        <!-- RESULT -->
+        <div class="card result-box">
+            <h3>HASIL DETEKSI</h3>
+
+            <div class="stats">
+
+                <div class="stat-card total-card">
+                    <small>Total</small>
+                    <strong id="totalInfo">0</strong>
+                </div>
+
+                <div class="stat-card detected-card">
+                    <small>Terdeteksi</small>
+                    <strong id="terdeteksiInfo">0</strong>
+                </div>
+
+                <div class="stat-card below-card">
+                    <small>Tidak Terdeteksi</small>
+                    <strong id="belowInfo">0</strong>
+                </div>
+
+                <div class="stat-card charge-card">
+                    <small>Charge</small>
+                    <strong id="chargeInfo">0</strong>
+                </div>
+
+                <div class="stat-card pileup-card">
+                    <small>Pile-Up</small>
+                    <strong id="pileupInfo">0</strong>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ACTION -->
+        <div class="card action-box">
+            <button class="btn-primary" onclick="mulaiSimulasi()">
+                ▶ Mulai Simulasi
+            </button>
+
+            <button class="btn-secondary" onclick="bukaAnalisis()">
+                📊 Lihat Analisis
+            </button>
+        </div>
+
+    </div>
+
+    <!-- MAIN -->
+    <div class="main-grid">
+
+        <!-- LEFT -->
+        <div class="card scanner-panel">
+            <h3>SIMULASI PHOTON COUNTING DETECTOR</h3>
+
+            <div class="scanner-wrapper">
+                <canvas id="pcdCanvas"></canvas>
+
+                <div class="scanner-status-box">
+                    <small>Status</small>
+                    <span id="scanStatus">Idle</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="right-column">
+
+            <div class="card">
+                <h3>LOG DETEKSI</h3>
+                <div id="spektrumList">
+                    <ul>
+                        <li>Belum ada simulasi dijalankan.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="assets/pcd-overlay.js"></script>
+<script src="assets/pcd-dashboard.js"></script>
+
+<script>
+function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
